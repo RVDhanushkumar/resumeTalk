@@ -1,0 +1,36 @@
+# Node / MEAN
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# Python / LLM service
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# ChromaDB persisted data
+chroma_db/
+*.sqlite3
+chroma_data/
+
+# Ollama models (huge — never commit)
+*.gguf
+models/
+
+# Secrets & env
+.env
+.env.*
+*.pem
+
+# Uploaded user data (resumes)
+uploads/
+*.pdf
+*.docx
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

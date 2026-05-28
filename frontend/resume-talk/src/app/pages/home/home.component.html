@@ -1,0 +1,88 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow animate-fade-in">
+      <span class="dot"></span>
+      <span>Runs entirely on-device</span>
+    </div>
+
+    <h1 class="title">
+      Have a real conversation
+      <span class="title-accent">with your resume.</span>
+    </h1>
+
+    <p class="lede">
+      Upload your CV and ask anything — about your experience, your skills,
+      how to tailor it for a role. Powered by a local LLM, so your data
+      never leaves your machine.
+    </p>
+
+    <div class="cta-row">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/resumes" class="btn btn-accent btn-lg">Go to my resumes →</a>
+      } @else {
+        <a routerLink="/signup" class="btn btn-accent btn-lg">Get started — free</a>
+        <a routerLink="/login" class="btn btn-ghost btn-lg">I have an account</a>
+      }
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">
+        <strong>Private</strong>
+        <span>Files never leave your device</span>
+      </div>
+      <div class="trust-item">
+        <strong>Fast</strong>
+        <span>Answers in seconds, locally</span>
+      </div>
+      <div class="trust-item">
+        <strong>Open</strong>
+        <span>Built on open models</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="chat-preview">
+      <div class="preview-msg user">What are my strongest technical skills?</div>
+      <div class="preview-msg assistant">
+        Based on your resume, your strongest areas are full-stack development
+        with React and Node.js, system design at scale, and a track record
+        of mentoring junior engineers.
+      </div>
+      <div class="preview-msg user">Tailor this for a senior backend role.</div>
+      <div class="preview-msg assistant typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Upload</h3>
+      <p>Drop in a PDF or DOCX. We extract and index the content in seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Ask</h3>
+      <p>Ask anything in plain English. The model retrieves the relevant sections to answer accurately.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Iterate</h3>
+      <p>Follow up, refine, get suggestions. Every conversation stays tied to its resume.</p>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <h2>Ready to talk to your resume?</h2>
+  @if (!auth.isLoggedIn()) {
+    <a routerLink="/signup" class="btn btn-accent btn-lg">Create your account</a>
+  } @else {
+    <a routerLink="/resumes" class="btn btn-accent btn-lg">Open your resumes →</a>
+  }
+</section>

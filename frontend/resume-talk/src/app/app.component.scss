@@ -1,0 +1,91 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: rgba(251, 250, 247, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  animation: fadeIn 0.4s var(--ease);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  transition: opacity 0.2s var(--ease);
+
+  &:hover { opacity: 0.7; }
+
+  .brand-mark {
+    color: var(--accent);
+    font-size: 22px;
+    line-height: 0;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link {
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s var(--ease);
+
+  &:hover { color: var(--ink); }
+
+  &.active {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+.user-email {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px;
+  animation: fadeUp 0.5s var(--ease);
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--ink-3);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}

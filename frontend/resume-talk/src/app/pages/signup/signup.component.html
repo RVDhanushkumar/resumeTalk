@@ -1,0 +1,42 @@
+<div class="auth-wrap">
+  <div class="auth-card animate-scale-in">
+    <div class="header">
+      <h1>Create your account</h1>
+      <p>Start having real conversations with your resume.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Name <em>(optional)</em></span>
+        <input type="text" formControlName="name" class="input" autocomplete="name" />
+      </label>
+
+      <label class="field">
+        <span>Email</span>
+        <input type="email" formControlName="email" class="input" autocomplete="email" />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" formControlName="password" class="input" autocomplete="new-password" />
+        <small class="hint">Minimum 8 characters</small>
+      </label>
+
+      @if (error()) {
+        <div class="error-banner animate-fade-in">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn-accent submit-btn" [disabled]="form.invalid || loading()">
+        @if (loading()) {
+          <span class="spinner"></span> Creating account…
+        } @else {
+          Create account
+        }
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Already have an account? <a routerLink="/login">Log in</a>
+    </p>
+  </div>
+</div>

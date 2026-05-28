@@ -1,0 +1,63 @@
+<a routerLink="/resumes" class="back-link">
+  <span>←</span> Back to resumes
+</a>
+
+<div class="chat-shell animate-fade-up">
+  <div class="chat-messages" #scrollContainer>
+    @if (loading()) {
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading conversation…</p>
+      </div>
+    } @else if (messages().length === 0) {
+      <div class="welcome animate-fade-up">
+        <div class="welcome-icon">💬</div>
+        <h2>Start the conversation</h2>
+        <p>Ask anything about this resume. Here are a few ideas:</p>
+        <div class="suggestions">
+          @for (s of suggestions; track s) {
+            <button class="suggestion" (click)="useSuggestion(s)">{{ s }}</button>
+          }
+        </div>
+      </div>
+    }
+
+    @for (m of messages(); track m.id) {
+      <div class="msg" [class.user]="m.role === 'user'" [class.assistant]="m.role === 'assistant'">
+        @if (m.role === 'assistant') {
+          <div class="avatar">●</div>
+        }
+        <div class="msg-body">
+          <div class="bubble">{{ m.content }}</div>
+          <div class="time">{{ m.createdAt | date:'shortTime' }}</div>
+        </div>
+      </div>
+    }
+
+    @if (thinking()) {
+      <div class="msg assistant">
+        <div class="avatar">●</div>
+        <div class="msg-body">
+          <div class="bubble typing">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="send()">
+    <input
+      type="text"
+      [(ngModel)]="question"
+      name="question"
+      class="input composer-input"
+      placeholder="Ask anything about the resume…"
+      [disabled]="thinking()"
+      autocomplete="off"
+    />
+    <button type="submit" class="btn btn-accent send-btn" [disabled]="!question.trim() || thinking()">
+      Send
+    </button>
+  </form>
+</div>

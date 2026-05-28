@@ -1,0 +1,36 @@
+<div class="auth-wrap">
+  <div class="auth-card animate-scale-in">
+    <div class="header">
+      <h1>Welcome back</h1>
+      <p>Log in to continue your conversation.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Email</span>
+        <input type="email" formControlName="email" class="input" autocomplete="email" />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" formControlName="password" class="input" autocomplete="current-password" />
+      </label>
+
+      @if (error()) {
+        <div class="error-banner animate-fade-in">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary submit-btn" [disabled]="form.invalid || loading()">
+        @if (loading()) {
+          <span class="spinner"></span> Logging in…
+        } @else {
+          Log in
+        }
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Don't have an account? <a routerLink="/signup">Sign up</a>
+    </p>
+  </div>
+</div>

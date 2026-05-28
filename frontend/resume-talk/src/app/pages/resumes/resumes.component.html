@@ -1,0 +1,83 @@
+<div class="page-head">
+  <div>
+    <h1>Your resumes</h1>
+    <p class="subtitle">Upload a resume to start a conversation with it.</p>
+  </div>
+</div>
+
+<div
+  class="dropzone"
+  [class.dragging]="isDragOver()"
+  [class.uploading]="uploading()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <input type="file" id="file-input" accept=".pdf,.docx" (change)="onFileSelected($event)" hidden />
+
+  @if (uploading()) {
+    <div class="dropzone-content">
+      <div class="upload-spinner"></div>
+      <p class="primary">Processing your resume…</p>
+      <p class="muted">Extracting and indexing the content</p>
+    </div>
+  } @else {
+    <label for="file-input" class="dropzone-content clickable">
+      <div class="upload-icon">↑</div>
+      <p class="primary">Drop a file here, or click to browse</p>
+      <p class="muted">PDF or DOCX · up to 10MB</p>
+    </label>
+  }
+</div>
+
+@if (error()) {
+  <div class="error-banner animate-fade-in">{{ error() }}</div>
+}
+
+<div class="list-head">
+  <h2>Recent</h2>
+  <span class="count">{{ resumes().length }} {{ resumes().length === 1 ? 'resume' : 'resumes' }}</span>
+</div>
+
+@if (loading()) {
+  <div class="skeleton-list">
+    @for (i of [1,2,3]; track i) {
+      <div class="skeleton-item"></div>
+    }
+  </div>
+} @else if (resumes().length === 0) {
+  <div class="empty-state animate-fade-up">
+    <p>No resumes yet.</p>
+    <span>Upload one above to begin.</span>
+  </div>
+} @else {
+  <ul class="resume-list">
+    @for (r of resumes(); track r.id; let i = $index) {
+      <li
+        class="resume-item"
+        [style.animation-delay.ms]="i * 60"
+        (click)="openChat(r.id)"
+      >
+        <div class="resume-icon">
+          <span>{{ r.filename.endsWith('.pdf') ? 'PDF' : 'DOC' }}</span>
+        </div>
+        <div class="resume-info">
+          <div class="resume-name">{{ r.filename }}</div>
+          <div class="resume-meta">
+            <span>{{ r.chunkCount }} chunks</span>
+            <span class="dot">·</span>
+            <span>{{ r.createdAt | date:'mediumDate' }}</span>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <button class="action-btn" (click)="remove(r.id, $event)" title="Delete">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            </svg>
+          </button>
+          <div class="chevron">→</div>
+        </div>
+      </li>
+    }
+  </ul>
+}

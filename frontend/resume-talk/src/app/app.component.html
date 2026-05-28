@@ -1,0 +1,26 @@
+<nav class="nav">
+  <a routerLink="/" class="brand">
+    <span class="brand-mark">●</span>
+    <span class="brand-text">ResumeTalk</span>
+  </a>
+
+  <div class="nav-actions">
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/resumes" routerLinkActive="active" class="nav-link">My resumes</a>
+      <div class="divider"></div>
+      <span class="user-email">{{ auth.user()?.email }}</span>
+      <button (click)="auth.logout()" class="btn btn-ghost btn-sm">Log out</button>
+    } @else {
+      <a routerLink="/login" class="nav-link">Log in</a>
+      <a routerLink="/signup" class="btn btn-accent btn-sm">Get started</a>
+    }
+  </div>
+</nav>
+
+<main class="main">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <span>Built with Angular, FastAPI, and a local LLM.</span>
+</footer>
