@@ -3,6 +3,15 @@
 An end-to-end AI-powered resume assistant that enables users to have human-like conversations with their resumes. The application leverages local LLM inference using Ollama and Llama 3.2, combined with vector embeddings and semantic retrieval, to deliver accurate, context-aware responses while maintaining complete data privacy. Built with Angular, Node.js, and modern AI engineering workflows.
 
 ---
+## Demo:
+
+
+
+https://github.com/user-attachments/assets/3f0fdc8b-6a56-48f8-befe-b8ba534eedd7
+
+
+
+---
 
 ## ✨ Features
 
